@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Expense Tracker</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="logo">Smart Expense Tracker</div>
+      <nav class="app-nav">
+        <button class="nav-button active" data-filter="all">All</button>
+        <button class="nav-button" data-filter="income">Income</button>
+        <button class="nav-button" data-filter="expense">Expense</button>
+      </nav>
+    </header>
+
+    <main class="app-container">
+      <section class="dashboard-cards">
+        <article class="card balance-card">
+          <span class="card-label">Total Balance</span>
+          <h2 id="total-balance">$0.00</h2>
+        </article>
+        <article class="card income-card">
+          <span class="card-label">Total Income</span>
+          <h2 id="total-income">$0.00</h2>
+        </article>
+        <article class="card expense-card">
+          <span class="card-label">Total Expense</span>
+          <h2 id="total-expense">$0.00</h2>
+        </article>
+      </section>
+
+      <section class="transaction-panel">
+        <div class="panel-header">
+          <div>
+            <h3>Add New Transaction</h3>
+            <p class="panel-text">Track incomes and expenses with ease.</p>
+          </div>
+          <div class="search-group">
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Search by title..."
+            />
+          </div>
+        </div>
+
+        <form id="transaction-form" class="transaction-form">
+          <div class="form-row">
+            <label for="transaction-title">Title</label>
+            <input
+              type="text"
+              id="transaction-title"
+              placeholder="e.g. Freelance, Groceries"
+            />
+          </div>
+          <div class="form-row">
+            <label for="transaction-amount">Amount</label>
+            <input
+              type="number"
+              id="transaction-amount"
+              placeholder="e.g. 120"
+              min="0"
+              step="0.01"
+            />
+          </div>
+          <div class="form-row">
+            <label for="transaction-type">Type</label>
+            <select id="transaction-type">
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <button type="submit" class="submit-button">Add Transaction</button>
+          </div>
+          <p id="form-message" class="form-message"></p>
+        </form>
+      </section>
+
+      <section class="transaction-list-section">
+        <div class="list-header">
+          <h3>Transaction History</h3>
+          <span id="transaction-count">0 items</span>
+        </div>
+        <div class="transaction-summary">
+          <div class="summary-card">
+            <span class="summary-label">Income Subtotal</span>
+            <strong id="income-subtotal">₹0.00</strong>
+          </div>
+          <div class="summary-card">
+            <span class="summary-label">Expense Subtotal</span>
+            <strong id="expense-subtotal">₹0.00</strong>
+          </div>
+          <div class="summary-card total-summary-card">
+            <span class="summary-label">Grand Total</span>
+            <strong id="grand-total">₹0.00</strong>
+          </div>
+        </div>
+        <ul id="transaction-list" class="transaction-list"></ul>
+      </section>
+    </main>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
